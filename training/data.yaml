@@ -1,0 +1,14 @@
+path: dataset
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 7
+names: ["glove", "helmet", "no-glove", "no-helmet", "no-vest", "person", "vest"]
+
+roboflow:
+  workspace: ppedetection-g0b6a
+  project: construction-safety-9f3hm
+  version: 5
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/ppedetection-g0b6a/construction-safety-9f3hm/dataset/5
