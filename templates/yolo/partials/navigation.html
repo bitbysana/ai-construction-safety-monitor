@@ -1,0 +1,43 @@
+<!-- prettier-ignore -->
+{% with page=request.resolver_match.url_name %}
+<header class="navbar" data-navbar>
+  <div class="navbar-inner">
+    <a class="brand" href="{% url 'home' %}">
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="helmet" %}
+      <span>Safety Monitor</span>
+    </a>
+
+    <nav class="tabs" aria-label="Main">
+      <a href="{% url 'home' %}" {% if page == "home" %}aria-current="page"{% endif %}>
+        <!-- prettier-ignore -->
+        {% include "yolo/partials/icon.html" with name="camera" %}
+        <span>Monitor</span>
+      </a>
+
+      <a href="{% url 'logs_page' %}" {% if page == "logs_page" %}aria-current="page"{% endif %}>
+        <!-- prettier-ignore -->
+        {% include "yolo/partials/icon.html" with name="logs" %}
+        <span>Logs</span>
+      </a>
+
+      <a href="{% url 'fines_page' %}" {% if page == "fines_page" %}aria-current="page"{% endif %}>
+        <!-- prettier-ignore -->
+        {% include "yolo/partials/icon.html" with name="fines" %}
+        <span>Fines</span>
+      </a>
+
+      <a href="{% url 'add_worker_page' %}" {% if page == "add_worker_page" %}aria-current="page"{% endif %}>
+        <!-- prettier-ignore -->
+        {% include "yolo/partials/icon.html" with name="workers" %}
+        <span>Workers</span>
+      </a>
+    </nav>
+
+    <button class="icon-button" type="button" data-theme-toggle>
+      <svg class="icon" aria-hidden="true"><use></use></svg>
+    </button>
+  </div>
+</header>
+<!-- prettier-ignore -->
+{% endwith %}

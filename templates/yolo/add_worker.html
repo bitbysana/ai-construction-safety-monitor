@@ -1,0 +1,96 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+<!-- prettier-ignore -->
+{% load static %}
+
+<!-- prettier-ignore -->
+{% block title %}Workers{% endblock %}
+
+<!-- prettier-ignore -->
+{% block styles %}
+<link rel="stylesheet" href="{% static 'yolo/css/workers.css' %}" />
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Workers</h1>
+    <p>Cameras can only log and fine the people registered here.</p>
+  </div>
+</header>
+
+<div class="workers">
+  <form class="card worker-form" enctype="multipart/form-data" novalidate data-worker-form>
+    <h2>Add a worker</h2>
+
+    <label class="photo-picker" data-photo>
+      <input class="visually-hidden" type="file" name="image" accept="image/jpeg,image/png,image/webp" required />
+      <span class="photo-preview">
+        <!-- prettier-ignore -->
+        {% include "yolo/partials/icon.html" with name="photo" %}
+        <img alt="Selected photo" hidden />
+      </span>
+      <span>
+        <strong data-photo-title>Choose a face photo</strong>
+        <small>One person, facing the camera. JPG, PNG or WebP.</small>
+      </span>
+    </label>
+    <p class="field-error" data-error-for="image" hidden></p>
+
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" maxlength="100" autocomplete="off" required />
+      <p class="field-error" data-error-for="name" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="worker_id">Worker ID</label>
+      <input id="worker_id" name="worker_id" type="text" maxlength="50" autocomplete="off" required />
+      <p class="field-error" data-error-for="worker_id" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="location">Location or department</label>
+      <input id="location" name="location" type="text" maxlength="100" autocomplete="off" required />
+      <p class="field-error" data-error-for="location" hidden></p>
+    </div>
+
+    <button class="button button-primary button-wide" type="submit" data-submit>Add worker</button>
+  </form>
+
+  <section class="card worker-list" aria-labelledby="workers-title" data-list aria-busy="true">
+    <header class="card-header">
+      <h2 id="workers-title">Registered</h2>
+      <span class="count" data-count></span>
+    </header>
+
+    <ul class="people" data-rows></ul>
+
+    <!-- prettier-ignore -->
+    {% include "yolo/partials/list_states.html" with icon="workers" %}
+  </section>
+</div>
+
+<template id="worker-row">
+  <li class="person">
+    <span class="avatar" aria-hidden="true" data-field="initials"></span>
+    <div class="person-text">
+      <strong data-field="name"></strong>
+      <small data-field="details"></small>
+    </div>
+    <button class="icon-button icon-button-danger" type="button" data-delete>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="trash" %}
+    </button>
+  </li>
+</template>
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}
+<script type="module" src="{% static 'yolo/js/pages/workers.js' %}"></script>
+<!-- prettier-ignore -->
+{% endblock %}

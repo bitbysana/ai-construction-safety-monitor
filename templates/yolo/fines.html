@@ -1,0 +1,120 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+<!-- prettier-ignore -->
+{% load static %}
+
+<!-- prettier-ignore -->
+{% block title %}Fines{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Fines</h1>
+    <p>Created automatically when a worker is seen without PPE. Detection can be wrong, so review a fine before you collect it.</p>
+  </div>
+
+  <div class="page-actions">
+    <button class="button" type="button" data-refresh>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="refresh" %}
+      <span>Refresh</span>
+    </button>
+  </div>
+</header>
+
+<dl class="stats" aria-label="Totals">
+  <div class="stat">
+    <dt>Fines</dt>
+    <dd data-stat="total">–</dd>
+  </div>
+  <div class="stat stat-bad">
+    <dt>Unpaid</dt>
+    <dd data-stat="unpaid">–</dd>
+  </div>
+  <div class="stat stat-good">
+    <dt>Paid</dt>
+    <dd data-stat="paid">–</dd>
+  </div>
+  <div class="stat">
+    <dt>Total amount</dt>
+    <dd data-stat="amount" data-money>–</dd>
+  </div>
+</dl>
+
+<section class="card" aria-label="Fines" data-list aria-busy="true">
+  <div class="filters">
+    <label class="search">
+      <span class="visually-hidden">Search by worker name or ID</span>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="search" %}
+      <input type="search" placeholder="Worker name or ID" autocomplete="off" data-search />
+    </label>
+
+    <label class="select">
+      <span class="visually-hidden">Violation</span>
+      <select data-filter="violation">
+        <option value="">All violations</option>
+        <!-- prettier-ignore -->
+        {% for value, label in violations %}
+        <option value="{{ value }}">{{ label }}</option>
+        <!-- prettier-ignore -->
+        {% endfor %}
+      </select>
+    </label>
+
+    <div class="segmented" role="group" aria-label="Status" data-segmented="status">
+      <button type="button" value="" aria-pressed="true">All</button>
+      <button type="button" value="unpaid" aria-pressed="false">Unpaid</button>
+      <button type="button" value="paid" aria-pressed="false">Paid</button>
+    </div>
+  </div>
+
+  <table class="table" data-table>
+    <thead>
+      <tr>
+        <th scope="col">Worker</th>
+        <th scope="col">Fine</th>
+        <th scope="col">Violation</th>
+        <th scope="col">Status</th>
+        <th scope="col">Time</th>
+        <th scope="col" class="align-end">Amount</th>
+        <th scope="col"><span class="visually-hidden">Action</span></th>
+      </tr>
+    </thead>
+    <tbody data-rows></tbody>
+  </table>
+
+  <!-- prettier-ignore -->
+  {% include "yolo/partials/list_states.html" with icon="fines" %}
+
+  <nav class="pagination" aria-label="Pages" data-pagination></nav>
+</section>
+
+<template id="fine-row">
+  <tr>
+    <td class="cell-title">
+      <span data-field="worker_name"></span>
+      <small data-field="worker_id"></small>
+    </td>
+    <td data-label="Fine" data-field="number"></td>
+    <td class="cell-wide">
+      <span data-field="violation_type"></span>
+      <small data-field="description"></small>
+    </td>
+    <td class="cell-badge"><span class="badge" data-badge></span></td>
+    <td class="cell-time" data-field="timestamp"></td>
+    <td class="align-end cell-amount" data-field="amount"></td>
+    <td class="align-end cell-action">
+      <button class="button button-small" type="button" data-pay>Mark as paid</button>
+    </td>
+  </tr>
+</template>
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}
+<script type="module" src="{% static 'yolo/js/pages/fines.js' %}"></script>
+<!-- prettier-ignore -->
+{% endblock %}

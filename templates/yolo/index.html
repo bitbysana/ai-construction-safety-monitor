@@ -1,0 +1,86 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+<!-- prettier-ignore -->
+{% load static %}
+
+<!-- prettier-ignore -->
+{% block title %}Live Monitor{% endblock %}
+
+<!-- prettier-ignore -->
+{% block styles %}
+<link rel="stylesheet" href="{% static 'yolo/css/monitor.css' %}" />
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Live Monitor</h1>
+    <p>Helmet, vest and glove checks with worker recognition.</p>
+  </div>
+
+  <div class="page-actions">
+    <div class="segmented" role="group" aria-label="Cameras" data-segmented="view">
+      <button type="button" value="both" aria-pressed="true">Both</button>
+      <button type="button" value="laptop" aria-pressed="false">Laptop</button>
+      <button type="button" value="esp32" aria-pressed="false">ESP32</button>
+    </div>
+
+    <button class="button" type="button" aria-label="Fullscreen" data-fullscreen>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="expand" %}
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+
+<div class="monitor">
+  <section class="cameras" aria-label="Cameras" data-cameras>
+    <!-- prettier-ignore -->
+    {% url "laptop_feed" as laptop_url %}
+    <!-- prettier-ignore -->
+    {% url "esp32_feed" as esp32_url %}
+    <!-- prettier-ignore -->
+    {% include "yolo/partials/camera.html" with id="laptop" name="Laptop camera" src=laptop_url configured=True %}
+    <!-- prettier-ignore -->
+    {% include "yolo/partials/camera.html" with id="esp32" name="ESP32 camera" src=esp32_url configured=esp32_configured %}
+  </section>
+
+  <aside class="card feed" aria-labelledby="feed-title">
+    <header class="card-header">
+      <h2 id="feed-title">Detections</h2>
+      <a href="{% url 'logs_page' %}">All logs</a>
+    </header>
+
+    <ol class="feed-list" data-feed></ol>
+
+    <div class="state" data-feed-empty hidden>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="helmet" %}
+      <h3>No detections yet</h3>
+      <p>A registered worker shows up here when a camera recognises their face.</p>
+      <a class="button button-small" href="{% url 'add_worker_page' %}">Add a worker</a>
+    </div>
+
+    <p class="feed-error" data-feed-error hidden>Updates are paused. Trying to reconnect.</p>
+  </aside>
+</div>
+
+<template id="feed-item">
+  <li class="feed-item">
+    <div class="feed-head">
+      <strong data-field="worker_name"></strong>
+      <time data-field="timestamp"></time>
+    </div>
+    <ul class="ppe-list" data-ppe></ul>
+  </li>
+</template>
+<!-- prettier-ignore -->
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}
+<script type="module" src="{% static 'yolo/js/pages/monitor.js' %}"></script>
+<!-- prettier-ignore -->
+{% endblock %}

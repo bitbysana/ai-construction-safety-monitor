@@ -1,0 +1,47 @@
+<!-- prettier-ignore -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-icons="{% static 'yolo/img/icons.svg' %}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="csrf-token" content="{{ csrf_token }}" />
+
+    <!-- prettier-ignore -->
+    <title>{% block title %}Safety Monitor{% endblock %} · AI Construction Safety Monitor</title>
+
+    <link rel="icon" href="{% static 'yolo/img/favicon.svg' %}" type="image/svg+xml" />
+    <link rel="stylesheet" href="{% static 'yolo/css/tokens.css' %}" />
+    <link rel="stylesheet" href="{% static 'yolo/css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'yolo/css/layout.css' %}" />
+    <link rel="stylesheet" href="{% static 'yolo/css/components.css' %}" />
+
+    <!-- prettier-ignore -->
+    {% block styles %}{% endblock %}
+
+    <script src="{% static 'yolo/js/theme.js' %}"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <!-- prettier-ignore -->
+    {% include "yolo/partials/navigation.html" %}
+
+    <main id="content" class="page">
+      <!-- prettier-ignore -->
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- prettier-ignore -->
+    {% include "yolo/partials/confirm.html" %}
+
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+    <script type="module" src="{% static 'yolo/js/app.js' %}"></script>
+
+    <!-- prettier-ignore -->
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

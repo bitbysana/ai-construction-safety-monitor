@@ -1,0 +1,14 @@
+<div class="state" data-empty hidden>
+  <!-- prettier-ignore -->
+  {% include "yolo/partials/icon.html" with name=icon %}
+  <h2 data-empty-title></h2>
+  <p data-empty-text></p>
+</div>
+
+<div class="state" data-error hidden>
+  <!-- prettier-ignore -->
+  {% include "yolo/partials/icon.html" with name="warning" %}
+  <h2>Could not load this list</h2>
+  <p>Check that the server is running, then try again.</p>
+  <button class="button" type="button" data-retry>Try again</button>
+</div>

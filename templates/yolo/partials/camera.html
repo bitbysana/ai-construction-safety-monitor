@@ -1,0 +1,32 @@
+<article class="camera" data-camera="{{ id }}" data-name="{{ name }}" data-src="{{ src }}" data-state="connecting" {% if not configured %}data-unconfigured{% endif %}>
+  <div class="camera-stage">
+    <canvas width="640" height="480" role="img" aria-label="{{ name }} with detections"></canvas>
+
+    <div class="camera-message" data-message>
+      <span class="spinner" aria-hidden="true"></span>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="camera-off" %}
+      <h3 data-heading>Connecting</h3>
+      <p data-detail>Starting the camera and the detection model.</p>
+    </div>
+  </div>
+
+  <footer class="camera-bar">
+    <div class="camera-title">
+      <h2>{{ name }}</h2>
+      <p class="camera-status" role="status"><span class="dot" aria-hidden="true"></span><span data-status>Connecting</span></p>
+    </div>
+
+    <button class="button button-small" type="button" data-stop>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="stop" %}
+      <span>Stop</span>
+    </button>
+
+    <button class="button button-small" type="button" data-start>
+      <!-- prettier-ignore -->
+      {% include "yolo/partials/icon.html" with name="refresh" %}
+      <span data-start-label>Restart</span>
+    </button>
+  </footer>
+</article>
